@@ -1,0 +1,129 @@
+<?php
+
+/**
+ * Plugin name: VH Slider
+ * Plugin URI: http://localhost/
+ * Description: My plugin description
+ * Version: 1.0.0
+ * Require at least: 6.8
+ * Author: Vinícius H.
+ * Author URI: https://viniciushenriquemachadodossantos.link
+ * License: GPL v2 or later
+ * License URI: https://www.gnu.org/license/gpl-2.0.html
+ * Text Domain: vh-slider
+ * Domain Path: /languages
+ */
+
+/*
+VH Slider is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 2 of the License, or
+any later version.
+
+VH Slider is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with VH Slider. If not, see {URI to Plugin License}.
+*/
+
+
+# Verificação de segurança
+if( !defined("ABSPATH") ){
+    die("It's not joke!");
+    exit;
+}
+
+if ( !class_exists("VH_Slider") ){
+    class VH_Slider {
+
+        function __construct(){
+
+            add_action("admin_menu", array($this, "add_menu"));
+
+            $this->define_contants();
+            $file_path = VH_SLIDER_PATH . "post-types/class.vh-slider.php";
+            if (file_exists($file_path)){
+                require_once($file_path);
+            }
+            $VH_Slider_post_type = new VH_Slider_Post_Type();
+            require_once( VH_SLIDER_PATH . "class.vh-slider-settings.php" );
+
+            $VH_Slider_Settings = new VH_Slider_Settings();
+        }
+
+
+
+        public function define_contants(){
+            define("VH_SLIDER_PATH", plugin_dir_path(__FILE__));
+            define("VH_SLIDER_URL", plugin_dir_url(__FILE__));
+            define("VH_SLIDER_VERSION", "1.0.0");
+        }
+
+        public static function activate(){
+
+            # Reescreve as informações do banco de dados
+            update_option("rewrite_rules", "");
+
+        }
+
+        public static function deactivate(){
+
+            # Limpa as informações
+            flush_rewrite_rules();
+            unregister_post_type("vh-slider");
+        }
+
+        public static function uninstall(){
+
+        }
+
+        public function add_menu(){
+            add_menu_page(
+                "VH Slider Options", # Titulo da página
+                "VH Slider", # Titulo do menu
+                "manage_options", # Permissão para administradores
+                "vh_slider_admin", # Slug da página 
+                array($this, "vh_slider_settings_page"),
+                "dashicons-slides"
+            );
+
+            # Add submenu Sliders
+            add_submenu_page(
+                "vh_slider_admin",
+                "Manage Slider",
+                "Manage Slides",
+                "manage_options",
+                "edit.php?post_type=vh-slider",
+                null,
+                null
+            );
+
+            # Add submenu new slider
+            add_submenu_page(
+                "vh_slider_admin",
+                "Add New Slide",
+                "Add New Slide",
+                "manage_options",
+                "post-new.php?post_type=vh-slider",
+                null,
+                null
+            );
+        }
+
+        public function vh_slider_settings_page(){
+            require( VH_SLIDER_PATH . "views/settings-page.php" );
+        }
+    }
+}
+
+if ( class_exists("VH_Slider") ){
+    # Ganchos do wordpress para ativar plugin, desativar e desinstalar
+    register_activation_hook(__FILE__, array("VH_Slider", "activate"));
+    register_deactivation_hook(__FILE__, array("VH_Slider", "deactivate"));
+    register_uninstall_hook(__FILE__, array("VH_Slider", "uninstall"));
+
+    $vh_slider = new VH_Slider();
+}
