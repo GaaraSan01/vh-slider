@@ -48,7 +48,7 @@ if (  !class_exists("VH_Slider_Settings")){
 
             add_settings_field(
                 "vh_slider_bullets",
-                "Slider Title",
+                "Display Bullets",
                 array($this, "vh_slider_bullets_callback"),
                 "vh_slider_page2",
                 "vh_slider_second_section",
@@ -123,6 +123,7 @@ if (  !class_exists("VH_Slider_Settings")){
                 switch($key){
                     case "vh_slider_title":
                         if( empty($value) ){
+                            add_settings_error("vh_slider_options", "vh_slider_message", "The title field can not be left empty!");
                             $value = "Please, type some text";
                         }
                         $new_input[$key] = sanitize_text_field($value);

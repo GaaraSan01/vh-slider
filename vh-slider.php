@@ -52,6 +52,9 @@ if ( !class_exists("VH_Slider") ){
             require_once( VH_SLIDER_PATH . "class.vh-slider-settings.php" );
 
             $VH_Slider_Settings = new VH_Slider_Settings();
+
+            require_once( VH_SLIDER_PATH . "shortcodes/class.vh-slider-shortcode.php" );
+            $VH_Slider_Shortcode = new VH_Slider_Shortcode();
         }
 
 
@@ -114,6 +117,17 @@ if ( !class_exists("VH_Slider") ){
         }
 
         public function vh_slider_settings_page(){
+            # Verifica se usuário administrador
+            if( ! current_user_can("manage_options") ){
+                return;
+            }
+
+            # Mensagem de sucesso!
+            if(isset($_GET["settings-updated"])){
+                add_settings_error("vh_slider_options", "vh_slider_message", "Settings Saved", "success");
+            }
+
+            settings_errors("vh_slider_options");
             require( VH_SLIDER_PATH . "views/settings-page.php" );
         }
     }
