@@ -37,7 +37,7 @@
         </li>
         <?php
         endwhile; 
-        wp_reset_postdata();
+        wp_reset_postdata(); # Para não afetar outra consulta do wordpress
     endif; 
     ?>
     </ul>

@@ -55,6 +55,8 @@ if ( !class_exists("VH_Slider") ){
 
             require_once( VH_SLIDER_PATH . "shortcodes/class.vh-slider-shortcode.php" );
             $VH_Slider_Shortcode = new VH_Slider_Shortcode();
+
+            add_action("wp_enqueue_scripts", array($this, "register_scripts"), 999);
         }
 
 
@@ -129,6 +131,16 @@ if ( !class_exists("VH_Slider") ){
 
             settings_errors("vh_slider_options");
             require( VH_SLIDER_PATH . "views/settings-page.php" );
+        }
+
+        public function register_scripts(){
+            wp_register_script("vh-slider-main-jg", VH_SLIDER_URL . "vendor/flexslider/jquery.flexslider-min.js", array('jquery'), VH_SLIDER_VERSION, true);
+
+            wp_register_script("vh-slider-options-js", VH_SLIDER_URL . "vendor/flexslider/flexslider.js", array('jquery'), VH_SLIDER_VERSION, true);
+
+            wp_register_style("vh-slider-main-css", VH_SLIDER_URL . "vendor/flexslider/flexslider.css", array(), VH_SLIDER_VERSION, "all");
+
+            wp_register_style("vh-slider-style-css", VH_SLIDER_URL . "assets/css/frontend.css", array(), VH_SLIDER_VERSION, "all");
         }
     }
 }
