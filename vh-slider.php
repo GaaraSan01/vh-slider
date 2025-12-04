@@ -57,6 +57,7 @@ if ( !class_exists("VH_Slider") ){
             $VH_Slider_Shortcode = new VH_Slider_Shortcode();
 
             add_action("wp_enqueue_scripts", array($this, "register_scripts"), 999);
+            add_action("admin_enqueue_scripts", array($this, "register_admin_scripts"));
         }
 
 
@@ -141,6 +142,17 @@ if ( !class_exists("VH_Slider") ){
             wp_register_style("vh-slider-main-css", VH_SLIDER_URL . "vendor/flexslider/flexslider.css", array(), VH_SLIDER_VERSION, "all");
 
             wp_register_style("vh-slider-style-css", VH_SLIDER_URL . "assets/css/frontend.css", array(), VH_SLIDER_VERSION, "all");
+        }
+
+        public function register_admin_scripts() {
+
+            global $typenow;
+            $url = VH_SLIDER_URL . "assets/css/admin.css";
+
+            if ( $typenow == "vh-slider"){
+                wp_enqueue_style("vh-slider-admin", $url);
+            }
+
         }
     }
 }

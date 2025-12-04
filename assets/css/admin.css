@@ -1,0 +1,11 @@
+.vh-slider-metabox label {
+    color: red;
+}
+
+.vh-slider-metabox td {
+    padding: 5px;
+}
+
+.vh-slider-metabox th {
+    padding: 10px 10px 5px 0;
+}
