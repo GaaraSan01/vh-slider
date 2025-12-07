@@ -29,11 +29,10 @@ if ( !class_exists("VH_Slider_Shortcode") ){
             ob_start();
             require( VH_SLIDER_PATH . "views/vh-slider_shortcode.php" );
 
-            wp_enqueue_script("vh-slider-main-jg");
-            wp_enqueue_script("vh-slider-options-js");
+            wp_enqueue_script("vh-slider-main-jq");
             wp_enqueue_style("vh-slider-main-css");
             wp_enqueue_style("vh-slider-style-css");
-
+            vh_slider_options();
             
             return ob_get_clean();
         }

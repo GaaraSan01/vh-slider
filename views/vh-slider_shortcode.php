@@ -20,7 +20,13 @@
 
     ?>
         <li>
-            <?php the_post_thumbnail( 'full', array( 'class' => 'img-fluid' ) ); ?>
+            <?php 
+                if(has_post_thumbnail()){
+                    the_post_thumbnail( 'full', array( 'class' => 'img-fluid' ) );
+                }else {
+                    echo vh_slider_get_placehouder_img();
+                }
+            ?>
             <div class="mvs-container">
                 <div class="slider-details-container">
                     <div class="wrapper">

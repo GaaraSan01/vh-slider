@@ -42,8 +42,10 @@ if ( !class_exists("VH_Slider") ){
         function __construct(){
 
             add_action("admin_menu", array($this, "add_menu"));
-
+            
             $this->define_contants();
+            require_once(VH_SLIDER_PATH . "functions/functions.php");
+            
             $file_path = VH_SLIDER_PATH . "post-types/class.vh-slider.php";
             if (file_exists($file_path)){
                 require_once($file_path);
@@ -135,10 +137,9 @@ if ( !class_exists("VH_Slider") ){
         }
 
         public function register_scripts(){
-            wp_register_script("vh-slider-main-jg", VH_SLIDER_URL . "vendor/flexslider/jquery.flexslider-min.js", array('jquery'), VH_SLIDER_VERSION, true);
+            wp_register_script("vh-slider-main-jq", VH_SLIDER_URL . "vendor/flexslider/jquery.flexslider-min.js", array('jquery'), VH_SLIDER_VERSION, true);
 
-            wp_register_script("vh-slider-options-js", VH_SLIDER_URL . "vendor/flexslider/flexslider.js", array('jquery'), VH_SLIDER_VERSION, true);
-
+            
             wp_register_style("vh-slider-main-css", VH_SLIDER_URL . "vendor/flexslider/flexslider.css", array(), VH_SLIDER_VERSION, "all");
 
             wp_register_style("vh-slider-style-css", VH_SLIDER_URL . "assets/css/frontend.css", array(), VH_SLIDER_VERSION, "all");
