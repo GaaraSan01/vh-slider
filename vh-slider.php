@@ -85,6 +85,8 @@ if ( !class_exists("VH_Slider") ){
         }
 
         public static function uninstall(){
+            
+            // Add unistall for plugin VH Slider
             delete_option("vh_slider_options");
             $posts = get_posts(
                 array(
